@@ -3,53 +3,31 @@ package main
 import (
 	"encoding/json"
 	"fmt"
-	"structs"
 )
 
-/*
-JSON
-
-	{
-		"field": "value",
-		"field1": 67,
-		"field2": true",
-		"field3": 3.14,
-		"field4": [1,2,3],
-		"field4": {
-			"f1": "v1"
-		}
-	}
-*/
-
-type User struct {
-	Name      string `json:"name"`
-	Age       int    `json:"age"`
-	IsBlocked bool   `json:"isBlocked"`
-	Book      []book1 `json:"book"`
-}
-
-type book1 struct{
-	Name string `json:"name"`
-	Year int    `json:"year"`
+// structura
+type user struct {
+	Name string   `json:"user_name"`
+	Age  int      `json:"user_age"`
+	Role []string `json:"role"`
 }
 
 func main() {
-	//	sv := map[string]string{"field1": "A", "field2": "B", "field3": "C"}
-	//	sv := map[string]inerface{}{"field1": "A", "field2": 123, "field3": true}
 
-	var books []book1
-
-	books:=books{
-		Name: "Tosltoy",
-		Age: 1977,
+	//pishem danniye
+	u := user{
+		Name: "Malika",
+		Age:  19,
+		Role: []string{"admin", "collaborator"},
 	}
-	books = append(books, books)
-	sv := User{
-		Name:      "Malika",
-		Age:       19,
-		IsBlocked: true,
-		Book books
-	boor_var, _ := json.Marshal(sv)
-	fmt.Println(string(boor_var))
-	//json.Unmarshal()
+
+	// Marshal delaem, tipo danniye v json
+	b, err := json.Marshal(u)
+	if err != nil { // chekaem na err
+		fmt.Println("Error marshalling json", err)
+		panic(err)
+	}
+
+	// printim s string() potomu chto ono vozvrashet bytes
+	fmt.Println(string(b))
 }
